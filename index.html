@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Домофон</title>
+
+<style>
+body{
+    background:#000000;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    margin:0;
+    
+}
+
+#clock{
+    font-size:50px;
+    margin-top:20px;
+    font-weight:bold;
+    color: whitesmoke;
+}
+
+.btn{
+    width:120px;
+    height:120px;
+    font-size:50px;
+    border:none;
+    border-radius:20px;
+    margin:15px;
+    cursor:pointer;
+}
+
+.call{background:green;}
+.camera{background:yellow;}
+.lock{background:purple;color:white;}
+
+.window{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 15px gray;
+}
+
+.person{
+    font-size:100px;
+}
+
+.phone{
+    font-size:40px;
+    padding:15px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.red{
+    background:red;
+}
+
+.green{
+    background:lime;
+}
+
+.pin{
+    width:60px;
+    height:60px;
+    font-size:25px;
+    margin:5px;
+}
+
+.back{
+    position:absolute;
+    top:10px;
+    left:10px;
+    font-size:25px;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+#house-name{
+    position:fixed;
+    bottom:15px;
+    width:100%;
+    font-size:24px;
+    font-weight:bold;
+    color: whitesmoke;
+}
+</style>
+</head>
+
+<body>
+
+<div id="clock"></div>
+
+<button class="btn call" onclick="openCall()">📞</button>
+<button class="btn camera" onclick="openCamera()">📷</button>
+<button class="btn lock" onclick="openPin()">🔒</button>
+
+<div class="window" id="callWindow">
+    <button class="back" onclick="closeWindow('callWindow')">←</button>
+
+    <div class="person">👤</div>
+
+    <button class="phone green">📞</button>
+    <button class="phone red" onclick="closeWindow('callWindow')">📞</button>
+</div>
+
+<div class="window" id="cameraWindow">
+    <button class="back" onclick="closeWindow('cameraWindow')">←</button>
+
+    <h2>Камера</h2>
+
+    <img src="camera.jpg" width="300">
+</div>
+
+<div class="window" id="pinWindow">
+    <button class="back" onclick="closeWindow('pinWindow')">←</button>
+
+    <h2>PIN</h2>
+
+    <button class="pin">1</button>
+    <button class="pin">2</button>
+    <button class="pin">3</button><br>
+
+    <button class="pin">4</button>
+    <button class="pin">5</button>
+    <button class="pin">6</button><br>
+
+    <button class="pin">7</button>
+    <button class="pin">8</button>
+    <button class="pin">9</button><br>
+
+    <button class="pin">0</button>
+</div>
+
+<div id="house-name">ДІМ Дубіцьких</div>
+
+<script>
+function updateClock(){
+    const now = new Date();
+    document.getElementById("clock").innerHTML =
+        now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function openCall(){
+    document.getElementById("callWindow").style.display="block";
+}
+
+function openCamera(){
+    document.getElementById("cameraWindow").style.display="block";
+}
+
+function openPin(){
+    document.getElementById("pinWindow").style.display="block";
+}
+
+function closeWindow(id){
+    document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>

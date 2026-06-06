@@ -1,0 +1,14 @@
+#clock{
+    font-size:50px;
+    margin-top:20px;
+    font-weight:bold;
+    color: blue;
+}
+#house-name{
+    position:fixed;
+    bottom:15px;
+    width:100%;
+    font-size:24px;
+    font-weight:bold;
+    color: white;
+}
